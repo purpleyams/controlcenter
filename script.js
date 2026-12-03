@@ -11,6 +11,10 @@ function glitch(amount=1){
   if(instability>=4) status.textContent="A SMALL ADJUSTMENT HAS BEEN MADE FOR YOU.";
   if(instability>=8) status.textContent="YOUR PREFERENCES ARE BEING INTERPRETED.";
 }
+function setInnerPage(view){
+  document.body.classList.remove("inner-treatments","inner-wellness","inner-yourvisit");
+  if(view !== "welcome") document.body.classList.add("inner-"+view);
+}
 function goTo(id){
   const target=$(id);
   if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
@@ -21,6 +25,7 @@ nav.forEach((button,index)=>button.addEventListener("click",()=>{
   // The navigation occasionally opens the neighboring section instead.
   if(Math.random()<.17){chosen=nav[(index+1)%nav.length].dataset.view;glitch(1);toast("AQUA GUIDE: We thought you might prefer this section.");}
   nav.forEach(n=>n.classList.toggle("active",n.dataset.view===chosen));
+  setInnerPage(chosen);
   if(chosen==="welcome") goTo("hero");
   if(chosen==="treatments") goTo("treatments");
   if(chosen==="wellness") goTo("wellness");
@@ -28,7 +33,7 @@ nav.forEach((button,index)=>button.addEventListener("click",()=>{
   document.querySelector(".main-nav").classList.remove("open");
 }));
 $("menuToggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));
-$("exploreBtn").addEventListener("click",()=>goTo("treatments"));
+$("exploreBtn").addEventListener("click",()=>{setInnerPage("treatments");nav.forEach(n=>n.classList.toggle("active",n.dataset.view==="treatments"));goTo("treatments");});
 
 $("calmSlider").addEventListener("input",e=>{
   let value=Number(e.target.value);
@@ -65,12 +70,17 @@ $("resetConsole").addEventListener("click",()=>{
   toast("Your space has been refreshed. A little of the old remains.");
 });
 document.querySelectorAll(".card-link").forEach(btn=>btn.addEventListener("click",()=>{
-  toast(btn.dataset.card+" — details are available during a consultation.");
-  glitch(1);
+  const messages={
+    "Skin rituals":"Your skin remembers every version of you. Let's begin again.",
+    "Rest & restore":"Rest is most effective when it is consistent. Your next session is waiting.",
+    "Glow services":"We found a few things you may want to change."
+  };
+  toast(messages[btn.dataset.card] || "Your next step has been prepared.");
+  glitch(2);
 }));
 function book(){
-  toast("CONSULTATION REQUEST RECEIVED. This demo is not connected to a booking system.");
-  glitch(1);
+  toast("CONSULTATION REQUEST RECEIVED. Please remain available while we prepare your next steps.");
+  glitch(2);
 }
 $("bookTop").addEventListener("click",book);
 $("bookBottom").addEventListener("click",book);
