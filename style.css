@@ -74,3 +74,46 @@ body.inner-wellness .nav-link.active,body.inner-yourvisit .nav-link.active{color
 @keyframes softFlicker{0%,94%,100%{opacity:1}95%{opacity:.72}97%{opacity:.9}}
 body.inner-wellness .wellness-panel{animation:softFlicker 8s infinite}
 @media(max-width:600px){.page-whisper{align-items:flex-start;flex-wrap:wrap}.page-whisper small{width:100%;margin-left:35px}.visit-footnote{margin-top:35px}}
+
+
+/* Independent pages: navigation loads separate HTML files */
+.standalone-main{min-height:calc(100vh - 150px);padding-top:25px}
+.standalone-main>.hero{min-height:620px}
+.standalone-main>.section{padding-top:70px;padding-bottom:90px}
+.nav-link{text-decoration:none;cursor:pointer}
+.nav-link.active{color:#397d80}
+.page-intro{max-width:760px;margin:15px auto 48px;text-align:center}
+.page-intro p{max-width:540px;margin:16px auto 0;color:#789394;line-height:1.8;font-size:14px}
+.inner-page-label{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border:1px solid #c6e2dd;border-radius:30px;background:#effbf7;color:#7a9e9a;font:700 8px 'Manrope';letter-spacing:1.4px}
+.inner-page-label i{width:6px;height:6px;border-radius:50%;background:#9ccfc0;box-shadow:0 0 0 4px #9ccfc022}
+body.inner-treatments{background:#e8f4f1}
+body.inner-treatments .ambient{opacity:.42}
+body.inner-treatments .treatment-card{box-shadow:0 20px 45px rgba(66,105,110,.13)}
+body.inner-treatments .treatment-card:nth-child(2){filter:saturate(.45);transform:translateY(7px)}
+body.inner-treatments .treatment-card:nth-child(2):after{content:"SUGGESTED CORRECTION";position:absolute;top:16px;left:16px;padding:7px 9px;background:#527d80;color:#effffb;border-radius:5px;font:700 7px 'Manrope';letter-spacing:1px}
+body.inner-treatments .disclaimer{color:#a18c97}
+body.inner-wellness{background:#e3eeec}
+body.inner-wellness .ambient{opacity:.25;filter:hue-rotate(25deg)}
+body.inner-wellness .wellness-panel{background:linear-gradient(145deg,rgba(220,235,231,.94),rgba(204,222,224,.96));border-color:#c7d8d5;box-shadow:0 24px 70px rgba(65,87,94,.2),inset 0 1px #fff;animation:interfaceStutter 9s infinite}
+body.inner-wellness .panel-top{color:#728d8d}
+body.inner-wellness .panel-dot{background:#bd8d9a;box-shadow:0 0 0 4px #bd8d9a25}
+body.inner-wellness .wellness-warning{border-left-color:#bd8d9a;background:linear-gradient(90deg,#ead9df,transparent);color:#896e79}
+body.inner-wellness .wellness-warning span{color:#a17b89}
+body.inner-wellness .wellness-warning:after{content:"CONTINUOUS ASSESSMENT ENABLED";display:block;margin-top:9px;font:700 7px 'Manrope';letter-spacing:1.6px;color:#a17b89}
+body.inner-wellness .microcopy{color:#96949c}
+body.inner-wellness .panel-bottom button{color:#a17f8a}
+body.inner-wellness .control-stamp{transform:rotate(5deg);border-color:#c5aeb6;color:#a17f8a}
+body.inner-visit{background:#e4eeec}
+body.inner-visit .ambient{opacity:.22}
+body.inner-visit .visit-card{background:linear-gradient(145deg,#dcebe6,#d6e3e7);border-color:#d5e1df;box-shadow:0 22px 65px rgba(67,90,97,.2)}
+body.inner-visit .visit-card h2{color:#567b7d}
+body.inner-visit .visit-side h3{color:#788184}
+body.inner-visit .visit-side p{color:#99969c}
+body.inner-visit .visit-footnote{color:#a18b95}
+body.inner-visit .visit-footnote span{color:#a46f80}
+body.inner-wellness .page-overlay,body.inner-visit .page-overlay,body.inner-treatments .page-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:1;background:radial-gradient(ellipse at center,transparent 25%,rgba(79,96,105,.13) 100%)}
+body.inner-wellness .page-overlay{background:radial-gradient(ellipse at center,transparent 10%,rgba(91,71,87,.16) 100%)}
+body.inner-visit .page-overlay{background:radial-gradient(ellipse at center,transparent 5%,rgba(71,87,98,.19) 100%)}
+@keyframes interfaceStutter{0%,96%,100%{transform:translateX(0)}97%{transform:translateX(2px)}98%{transform:translateX(-1px)}}
+.disturbing-note{margin:30px auto 0;max-width:620px;text-align:center;color:#a17e8b;font:700 8px/2 'Manrope';letter-spacing:1.5px}
+@media(max-width:700px){.standalone-main>.section{padding-top:45px;padding-bottom:55px}.standalone-main>.hero{min-height:auto;padding-bottom:65px}}

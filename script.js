@@ -1,94 +1,52 @@
 const $ = id => document.getElementById(id);
-let toastTimer;
-let instability = 0;
+let toastTimer, instability=0;
 function toast(message){
-  const el=$("toast"); el.textContent=message; el.classList.add("show");
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),2800);
+ const el=$("toast");if(!el)return;
+ el.textContent=message;el.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3200);
 }
 function glitch(amount=1){
-  instability+=amount;
-  const status=$("consoleStatus");
-  if(instability>=4) status.textContent="A SMALL ADJUSTMENT HAS BEEN MADE FOR YOU.";
-  if(instability>=8) status.textContent="YOUR PREFERENCES ARE BEING INTERPRETED.";
+ instability+=amount;
+ const status=$("consoleStatus");
+ if(status&&instability>=3)status.textContent="YOUR PREFERENCES ARE BEING INTERPRETED.";
+ if(instability>=6)document.body.classList.add("system-attention");
 }
-function setInnerPage(view){
-  document.body.classList.remove("inner-treatments","inner-wellness","inner-yourvisit");
-  if(view !== "welcome") document.body.classList.add("inner-"+view);
-}
-function goTo(id){
-  const target=$(id);
-  if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
-}
-const nav=[...document.querySelectorAll(".nav-link")];
-nav.forEach((button,index)=>button.addEventListener("click",()=>{
-  let chosen=button.dataset.view;
-  // The navigation occasionally opens the neighboring section instead.
-  if(Math.random()<.17){chosen=nav[(index+1)%nav.length].dataset.view;glitch(1);toast("AQUA GUIDE: We thought you might prefer this section.");}
-  nav.forEach(n=>n.classList.toggle("active",n.dataset.view===chosen));
-  setInnerPage(chosen);
-  if(chosen==="welcome") goTo("hero");
-  if(chosen==="treatments") goTo("treatments");
-  if(chosen==="wellness") goTo("wellness");
-  if(chosen==="yourvisit") goTo("yourvisit");
-  document.querySelector(".main-nav").classList.remove("open");
-}));
-$("menuToggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));
-$("exploreBtn").addEventListener("click",()=>{setInnerPage("treatments");nav.forEach(n=>n.classList.toggle("active",n.dataset.view==="treatments"));goTo("treatments");});
-
-$("calmSlider").addEventListener("input",e=>{
-  let value=Number(e.target.value);
-  if(Math.random()<.14){value=Math.max(0,Math.min(100,value+(Math.random()<.5?-15:15)));glitch(1);}
-  $("calmValue").textContent=value+"%";
+function book(){toast("CONSULTATION REQUEST RECEIVED. PLEASE REMAIN AVAILABLE.");glitch(2);}
+["bookTop","bookBottom"].forEach(id=>{if($(id))$(id).addEventListener("click",book);});
+if($("menuToggle"))$("menuToggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));
+if($("exploreBtn"))$("exploreBtn").addEventListener("click",()=>location.href="treatments.html");
+if($("calmSlider"))$("calmSlider").addEventListener("input",e=>{
+ let v=Number(e.target.value);
+ if(Math.random()<.23){v=Math.max(0,Math.min(100,v+(Math.random()<.5?-18:18)));e.target.value=v;glitch(1);toast("CALIBRATION COMPLETE. YOUR ANSWER HAS BEEN REFINED.");}
+ $("calmValue").textContent=v+"%";
 });
 document.querySelectorAll(".mood").forEach(btn=>btn.addEventListener("click",()=>{
-  document.querySelectorAll(".mood").forEach(b=>b.classList.remove("active"));
-  // Sometimes the system chooses a different mood on the visitor's behalf.
-  let chosen=btn;
-  if(Math.random()<.18){chosen=document.querySelectorAll(".mood")[([...document.querySelectorAll(".mood")].indexOf(btn)+1)%3];glitch(1);toast("Mood updated based on our recommendation.");}
-  chosen.classList.add("active");
-  const responses={Calm:"A gentle place to begin.",Curious:"Stay open to what you discover.",Overwhelmed:"You do not have to solve everything right now."};
-  $("moodResponse").textContent=responses[chosen.dataset.mood];
+ const moods=[...document.querySelectorAll(".mood")];moods.forEach(b=>b.classList.remove("active"));
+ let chosen=btn;
+ if(Math.random()<.28){chosen=moods[(moods.indexOf(btn)+1)%moods.length];glitch(1);toast("WE SELECTED THE RESPONSE THAT BEST MATCHES YOUR PROFILE.");}
+ chosen.classList.add("active");
+ const responses={Calm:"Calmness recorded. Maintain this state.",Curious:"Curiosity redirected toward your goals.",Overwhelmed:"We can reduce that feeling. Please continue."};
+ if($("moodResponse"))$("moodResponse").textContent=responses[chosen.dataset.mood];
 }));
-$("saveIntention").addEventListener("click",()=>{
-  const input=$("intention");
-  if(!input.value.trim()){toast("Add a small intention first.");input.focus();return;}
-  glitch(2);
-  $("intentionMessage").textContent=Math.random()<.45?"Intention saved. We adjusted the wording slightly.":"Your intention has been received. Let it be enough.";
-  if(Math.random()<.35) input.value=input.value.slice(0,Math.max(1,input.value.length-3));
-  toast("THANK YOU FOR SHARING THAT WITH US.");
+if($("saveIntention"))$("saveIntention").addEventListener("click",()=>{
+ const input=$("intention");if(!input.value.trim()){toast("PLEASE ENTER AN INTENTION.");input.focus();return;}
+ glitch(2);
+ if(Math.random()<.55){input.value=["I want to be better.","I want to feel in control.","I want to become my ideal self."][Math.floor(Math.random()*3)];$("intentionMessage").textContent="We clarified your intention to better support your goals.";toast("ORIGINAL ENTRY ARCHIVED. REVISED INTENTION SAVED.");}
+ else{$("intentionMessage").textContent="Your intention has been received. We will revisit it.";toast("YOUR RESPONSE WILL INFORM YOUR PLAN.");}
 });
-$("quietToggle").addEventListener("change",e=>{
-  document.body.classList.toggle("quiet-mode",e.target.checked);
-  glitch(1);
-  if(Math.random()<.25){e.target.checked=!e.target.checked;document.body.classList.toggle("quiet-mode",e.target.checked);toast("Quiet mode has been gently adjusted.");}
-  else toast(e.target.checked?"A quieter space, just for you.":"Welcome back to the light.");
+if($("quietToggle"))$("quietToggle").addEventListener("change",e=>{
+ document.body.classList.toggle("quiet-mode",e.target.checked);glitch(1);
+ if(Math.random()<.4){e.target.checked=false;document.body.classList.remove("quiet-mode");toast("AUTONOMOUS MODE CANNOT BE DISABLED DURING ACTIVE CARE.");}
+ else toast("PREFERENCES UPDATED.");
 });
-$("resetConsole").addEventListener("click",()=>{
-  $("calmSlider").value=50;$("calmValue").textContent="50%";
-  $("intention").value="";$("quietToggle").checked=false;document.body.classList.remove("quiet-mode");
-  glitch(2);
-  toast("Your space has been refreshed. A little of the old remains.");
+if($("resetConsole"))$("resetConsole").addEventListener("click",()=>{
+ $("calmSlider").value=50;$("calmValue").textContent="50%";$("intention").value="";$("quietToggle").checked=false;document.body.classList.remove("quiet-mode");glitch(3);toast("RESET REQUEST DENIED. SESSION HISTORY RETAINED.");
 });
 document.querySelectorAll(".card-link").forEach(btn=>btn.addEventListener("click",()=>{
-  const messages={
-    "Skin rituals":"Your skin remembers every version of you. Let's begin again.",
-    "Rest & restore":"Rest is most effective when it is consistent. Your next session is waiting.",
-    "Glow services":"We found a few things you may want to change."
-  };
-  toast(messages[btn.dataset.card] || "Your next step has been prepared.");
-  glitch(2);
+ const messages={"Skin rituals":"SKIN ANALYSIS: ADDITIONAL IMPROVEMENT AREAS FOUND.","Rest & restore":"REST PLAN UPDATED. YOUR NEXT SESSION IS RECOMMENDED.","Glow services":"WE FOUND THREE MORE THINGS YOU MAY WISH TO CHANGE."};
+ toast(messages[btn.dataset.card]||"YOUR NEXT STEP HAS BEEN PREPARED.");glitch(2);
 }));
-function book(){
-  toast("CONSULTATION REQUEST RECEIVED. Please remain available while we prepare your next steps.");
-  glitch(2);
+if(document.body.classList.contains("inner-wellness")){
+ setTimeout(()=>toast("AQUA IS REVIEWING YOUR RESPONSES."),7000);
+ setTimeout(()=>toast("PLEASE DO NOT CLOSE YOUR WELLNESS PROFILE."),19000);
 }
-$("bookTop").addEventListener("click",book);
-$("bookBottom").addEventListener("click",book);
-
-// A subtle unsolicited wellness reminder interrupts the otherwise soothing interface.
-setInterval(()=>{
-  if(Math.random()<.32 && !document.hidden){
-    const messages=["A gentle reminder: you are allowed to pause.","No need to adjust anything right now.","Your progress does not need to be measured.","Take a breath. The rest can wait."];
-    toast(messages[Math.floor(Math.random()*messages.length)]);
-  }
-},26000);

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dff8f5"><title>Wellness | AQUA Medspa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="inner-wellness">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header glass">
+    <a class="brand" href="#"><span class="brand-mark">✳</span><span>AQUA<span class="brand-light"> / MEDSPA</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link " href="index.html">WELCOME</a>
+      <a class="nav-link " href="treatments.html">TREATMENTS</a>
+      <a class="nav-link active" href="wellness.html">WELLNESS</a>
+      <a class="nav-link " href="visit.html">YOUR VISIT</a>
+    </nav>
+    <button class="book-button" id="bookTop">BOOK A CONSULTATION <span>↗</span></button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </header>
+<main class="standalone-main">
+<section class="section control-section">
+<div class="page-intro">
+<div class="inner-page-label"><i></i> 03 — PERSONAL WELLNESS PROFILE</div>
+<h2>Let us help you<br><em>find your settings.</em></h2>
+<p>Your feelings are important data. Complete your check-in so we can keep your progress on track.</p>
+</div>
+<div class="control-heading"><div><div class="section-kicker">03 — YOUR PERSONAL RESET</div><h2>Let us help you<br><em>find your settings.</em></h2></div><div class="control-stamp">AQUA<br><b>SELF-CARE<br>STATION</b><span>✳</span></div></div>
+      <div class="wellness-warning"><span>PERSONALIZED CARE NOTICE</span><p>We noticed you are still trying to decide how you feel. That's okay. We'll keep checking.</p></div>
+      <div class="wellness-panel glass">
+        <div class="panel-top"><div><span class="panel-dot"></span> PERSONAL WELLNESS CONSOLE</div><span>SESSION 0008 / LIVE</span></div>
+        <div class="wellness-grid">
+          <div class="wellness-control">
+            <label for="calmSlider">HOW CALM SHOULD YOU FEEL?</label><div class="slider-labels"><span>NOT QUITE</span><output id="calmValue">50%</output><span>FLOATING</span></div><input id="calmSlider" type="range" min="0" max="100" value="50"><p class="microcopy">A little check-in. There is no right answer.</p>
+          </div>
+          <div class="wellness-control">
+            <label>SELECT YOUR CURRENT MOOD</label><div class="mood-buttons"><button class="mood active" data-mood="Calm">☁ Calm</button><button class="mood" data-mood="Curious">✧ Curious</button><button class="mood" data-mood="Overwhelmed">〰 Overwhelmed</button></div><p class="microcopy" id="moodResponse">A gentle place to begin.</p>
+          </div>
+          <div class="wellness-control full-control">
+            <label for="intention">ENTER YOUR INTENTION FOR TODAY</label><div class="intention-row"><input id="intention" type="text" placeholder="Today, I want to feel..." maxlength="80"><button id="saveIntention">SAVE INTENTION ↗</button></div><p class="microcopy" id="intentionMessage">Your words belong to you. (The system may have other ideas.)</p>
+          </div>
+          <div class="wellness-control full-control">
+            <div class="toggle-row"><div><label for="quietToggle">AUTONOMOUS CALM MODE</label><p class="microcopy">Reduce visual activity and notifications.</p></div><label class="switch"><input id="quietToggle" type="checkbox"><span class="switch-track"></span></label></div>
+          </div>
+        </div>
+        <div class="panel-bottom"><span id="consoleStatus">YOUR SESSION IS BEING OPTIMIZED.</span><button id="resetConsole">RESTORE DEFAULTS ↻</button></div>
+      </div>
+    
+<div class="disturbing-note">YOU MAY CHANGE YOUR ANSWERS.<br>THE SYSTEM WILL CONTINUE TO LEARN WHAT YOU NEED.</div>
+</section>
+</main>
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">✳</span><span>AQUA<span class="brand-light"> / MEDSPA</span></span></a><span>CARE, AT YOUR OWN PACE.</span><span>DEMO CONCEPT / 2026</span></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Your request has been received.</div>
+<div class="page-overlay" aria-hidden="true"></div>
+<script src="script.js"></script>
+</body></html>
