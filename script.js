@@ -50,3 +50,45 @@ if(document.body.classList.contains("inner-wellness")){
  setTimeout(()=>toast("AQUA IS REVIEWING YOUR RESPONSES."),7000);
  setTimeout(()=>toast("PLEASE DO NOT CLOSE YOUR WELLNESS PROFILE."),19000);
 }
+
+
+// The page can be deliberately "broken". Major interface pieces fall, bounce, and spin.
+(function addPageBreak(){
+ const trigger=document.getElementById('breakReality');
+ if(!trigger)return;
+ let active=false, frame=0, pieces=[];
+ const selectors=['.site-header','.hero-copy','.hero-art','.intro-grid','.page-intro','.page-whisper','.treatment-card','.wellness-warning','.control-heading','.wellness-panel','.control-stamp','.visit-card','.visit-side','.disturbing-note','.footer'];
+ trigger.addEventListener('click',()=>{
+   if(active){location.reload();return;}
+   active=true;document.body.classList.add('page-broken');
+   trigger.innerHTML='RESET PAGE <span>↻</span>';
+   const candidates=[...document.querySelectorAll(selectors.join(','))];
+   const chosen=candidates.filter((el)=>{
+     const r=el.getBoundingClientRect();
+     if(r.width<35||r.height<18||r.bottom<0||r.top>innerHeight)return false;
+     return !candidates.some(other=>other!==el&&other.contains(el));
+   });
+   chosen.forEach((el)=>{
+     const r=el.getBoundingClientRect();
+     const x=r.left,y=r.top;
+     el.classList.add('falling-object');
+     el.style.left=x+'px';el.style.top=y+'px';el.style.width=r.width+'px';el.style.height=r.height+'px';
+     el.style.transform='translate(0px, 0px) rotate(0deg)';
+     pieces.push({el,x,y,w:r.width,h:r.height,vx:(Math.random()-.5)*5,vy:-2-Math.random()*4,rot:0,vr:(Math.random()-.5)*5});
+   });
+   // Keep the break control above the falling page.
+   const tick=()=>{
+     if(!active)return;
+     for(const b of pieces){
+       b.vy+=.48;b.x+=b.vx;b.y+=b.vy;b.rot+=b.vr;
+       const floor=innerHeight-b.h-8;
+       if(b.y>floor){b.y=floor;b.vy*=-.42;b.vx*=.985;b.vr*=.82;if(Math.abs(b.vy)<1.1)b.vy=0;}
+       if(b.x<0){b.x=0;b.vx=Math.abs(b.vx)*.7;b.vr+=.4;}
+       if(b.x+b.w>innerWidth){b.x=innerWidth-b.w;b.vx=-Math.abs(b.vx)*.7;b.vr-=.4;}
+       b.el.style.transform=`translate(${b.x-(parseFloat(b.el.style.left)||0)}px, ${b.y-(parseFloat(b.el.style.top)||0)}px) rotate(${b.rot}deg)`;
+     }
+     frame=requestAnimationFrame(tick);
+   };
+   frame=requestAnimationFrame(tick);
+ });
+})();

@@ -117,3 +117,27 @@ body.inner-visit .page-overlay{background:radial-gradient(ellipse at center,tran
 @keyframes interfaceStutter{0%,96%,100%{transform:translateX(0)}97%{transform:translateX(2px)}98%{transform:translateX(-1px)}}
 .disturbing-note{margin:30px auto 0;max-width:620px;text-align:center;color:#a17e8b;font:700 8px/2 'Manrope';letter-spacing:1.5px}
 @media(max-width:700px){.standalone-main>.section{padding-top:45px;padding-bottom:55px}.standalone-main>.hero{min-height:auto;padding-bottom:65px}}
+
+
+/* Real clinic photography */
+.hero-art.hero-photo-wrap{height:430px;border-radius:28px;overflow:hidden;background:#dce9e6;box-shadow:0 20px 50px rgba(54,105,108,.16);}
+.hero-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.78) contrast(.96);}
+.photo-caption{position:absolute;left:18px;bottom:18px;padding:13px 16px;border-radius:13px;display:flex;flex-direction:column;gap:5px;color:#355e61;background:rgba(250,255,253,.78);}
+.photo-caption span{font:700 8px 'Manrope';letter-spacing:1.2px;color:#739493;}
+.photo-caption b{font:600 14px 'Manrope';}
+/* Less decorative, more photographic */
+.treatment-card{border-radius:18px;}
+.card-art{border-radius:12px;}
+.page-intro p,.hero-text,.body-copy{font-size:13px;line-height:1.65;}
+.hero-note{margin-top:38px;}
+.break-area{display:flex;justify-content:center;padding:18px 20px 52px;}
+.break-button{border:1px solid rgba(87,151,151,.35);background:rgba(255,255,255,.5);color:#568b8c;border-radius:30px;padding:12px 20px;font:700 9px 'Manrope';letter-spacing:1.6px;box-shadow:0 5px 18px rgba(77,145,147,.1);transition:transform .2s,background .2s;}
+.break-button:hover{transform:translateY(-2px);background:#fff;color:#356f73;}
+.break-button span{margin-left:12px;font-size:14px;}
+body.page-broken{overflow:hidden;min-height:100vh;}
+body.page-broken .break-area{position:fixed;z-index:99999;bottom:12px;left:0;right:0;padding:0;pointer-events:none;}
+body.page-broken .break-button{pointer-events:auto;background:#f7fffc;color:#365f63;border-color:#a8d4d0;box-shadow:0 8px 30px #315f6340;}
+.falling-object{position:fixed!important;margin:0!important;transform-origin:center center;will-change:transform;z-index:1000!important;pointer-events:none!important;}
+@media(max-width:700px){.hero-art.hero-photo-wrap{height:300px}.photo-caption{left:12px;bottom:12px}}
+
+.photo-caption small{font:9px 'DM Sans',sans-serif;color:#789394}.photo-caption a{color:#477d80;text-decoration:underline;text-underline-offset:2px}
