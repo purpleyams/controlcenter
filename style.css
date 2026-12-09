@@ -141,3 +141,12 @@ body.page-broken .break-button{pointer-events:auto;background:#f7fffc;color:#365
 @media(max-width:700px){.hero-art.hero-photo-wrap{height:300px}.photo-caption{left:12px;bottom:12px}}
 
 .photo-caption small{font:9px 'DM Sans',sans-serif;color:#789394}.photo-caption a{color:#477d80;text-decoration:underline;text-underline-offset:2px}
+
+
+/* Mandatory offer strip: a little too insistent to feel like a real promotion. */
+.deal-bar{position:sticky;top:0;z-index:20;min-height:36px;padding:8px 18px;display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;background:linear-gradient(90deg,#f8e8e9,#fff1ef 48%,#f8e8e9);border-bottom:1px solid #e7c9cc;color:#93636b;font:700 8px 'Manrope',sans-serif;letter-spacing:1.15px;text-align:center;box-shadow:0 3px 12px #8d555511}
+.deal-label{color:#87525e}
+.deal-count-label{margin-left:8px;color:#a17c82;font-size:7px}
+.deal-countdown{min-width:52px;color:#a33e51;font:800 12px 'Manrope',sans-serif;letter-spacing:1.2px;font-variant-numeric:tabular-nums}
+.deal-bar.expired{background:#f2e5e8}
+@media(max-width:600px){.deal-bar{gap:7px;padding:8px 10px;font-size:7px;letter-spacing:.7px}.deal-count-label{margin-left:2px}}

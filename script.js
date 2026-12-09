@@ -5,6 +5,38 @@ function toast(message){
  el.textContent=message;el.classList.add("show");
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3200);
 }
+
+// Mandatory offer countdown: shared across the pages for this browser session.
+(function mandatoryOfferTimer(){
+ const clock=document.getElementById('dealCountdown');
+ const label=document.querySelector('.deal-label');
+ const status=document.querySelector('.deal-count-label');
+ if(!clock)return;
+ const duration=10*60*1000;
+ const key='aquaOfferDeadline';
+ let deadline=Number(sessionStorage.getItem(key));
+ if(!deadline || !Number.isFinite(deadline)){
+   deadline=Date.now()+duration;
+   sessionStorage.setItem(key,String(deadline));
+ }
+ let interval=null;
+ const update=()=>{
+   const remaining=Math.max(0,deadline-Date.now());
+   const seconds=Math.ceil(remaining/1000);
+   const minutes=String(Math.floor(seconds/60)).padStart(2,'0');
+   const secs=String(seconds%60).padStart(2,'0');
+   clock.textContent=minutes+':'+secs;
+   if(remaining<=0){
+     if(label)label.textContent='YOUR 20% MEMBER RATE HAS BEEN ASSIGNED';
+     if(status)status.textContent='OFFER STATUS';
+     clock.textContent='LOCKED';
+     clearInterval(interval);
+   }
+ };
+ update();
+ interval=setInterval(update,250);
+})();
+
 function glitch(amount=1){
  instability+=amount;
  const status=$("consoleStatus");
@@ -61,7 +93,7 @@ if(document.body.classList.contains("inner-wellness")){
  trigger.addEventListener('click',()=>{
    if(active){location.reload();return;}
    active=true;document.body.classList.add('page-broken');
-   trigger.innerHTML='RESET PAGE <span>↻</span>';
+   trigger.innerHTML='PUT IT BACK <span>↻</span>';
    const candidates=[...document.querySelectorAll(selectors.join(','))];
    const chosen=candidates.filter((el)=>{
      const r=el.getBoundingClientRect();
